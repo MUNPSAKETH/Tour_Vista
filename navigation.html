@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Vertical Navigation Bar</title>
+    <style>
+        body {
+    background-position:right;
+    background-size:100%;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 0;
+    width:100%;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    width:15%;
+    display:table;
+    position: absolute;
+    height: 100vh; 
+    width: 250px; 
+    background-color:lightblue; 
+    position:static; 
+    left: 100;
+    top: 100;
+}
+
+.navbar a {
+    padding: 15px 20px; 
+    text-decoration: none;
+    color:black; 
+    display: block;
+}
+
+.navbar a:hover {
+    background-color:lavenderblush;
+}
+
+.text{
+    background-image: url(welcometoourfamily.png);
+    background-position: center;
+    background-size: cover;
+    width:85%;
+}
+.main{
+    display:flex;
+}
+p{
+    display: flex;
+    background-size: cover;
+    background-position: inherit;
+}
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+          <a href="navigation.html"><i class="homeicon.png"></i>Home</a>
+          <a href="landingpage.html">Theme Selection</a>
+          <a href="5.about.html">who are we?</a>
+        </div>
+        <div class="text">
+        </div>
+    </div>      
+</body>
+</html>

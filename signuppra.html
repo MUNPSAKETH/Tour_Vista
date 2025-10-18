@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sign up page</title>
+    <link rel="icon" type="image/x-icon" href="free-30-instagram-stories-icons33_122580.ico">
+    <script src="script.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Croissant+One&family=Cuprum:wght@500&family=Racing+Sans+One&display=swap');
+         body {
+            font-family: Arial, sans-serif;
+            background-image: url(signupimg.jpg); /* Replace with your background image URL */
+            background-size:cover;
+            background-position: bottom;
+            height: 100vh;
+            font-family: 'Croissant One', cursive;
+        }
+        .name{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.635); /* Adjust the transparency */
+            padding: 10px 10px;
+            border-radius: 60px;
+            text-align: center;
+            width: 356px;
+            height: 400px;
+            padding: 10px 30px;
+        }
+        h2 {
+            color: #ffffff;
+        }
+        .nameenter input[type="text"],
+        .nameenter input[type="tel"],
+        .nameenter input[type="email"],
+        .nameenter input[type="password"],
+        .nameenter input[type="date"] 
+                {
+                 width: 50%;
+                 margin-top: 10px;
+                 padding: 7px;
+                 border-radius: 40px;
+                 width: 93%;
+                height: 18px;
+                font-family: 'Racing Sans One', cursive;
+                background-color: rgba(76, 163, 181, 0.234);
+                
+                }
+        #gender{
+                 margin-top: 10px;
+                 padding: 7px;
+                 border-radius: 40px;
+                 width: 98%;
+                height: 38px;
+                font-family: 'Racing Sans One', cursive;
+                background-color: rgba(9, 91, 107, 0.34);
+                }
+        .signup-link {
+            color: #000000;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        .signup{
+        text-align: right;
+        color: #fff;
+        padding-right: 14%;
+        }
+        .nameenter input[type="submit"] {
+            background-color: #e60d0d5f;
+            color: #ffffff;
+            cursor: pointer;
+            width: 40%;
+            padding: 10px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 50px;
+            align-items: center;
+            font-family: 'Cuprum', sans-serif;
+            font-size:small;
+        }
+        .nameenter input[type="submit"]:hover {
+            background-color: #0000005f;
+            color: #ffffff;
+            cursor: pointer;
+            width: 40%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 50px;
+            align-items: center;
+            font-family: 'Cuprum', sans-serif;
+            font-size:small;
+            transform: scale(1.4);
+            transition: 0.5s;
+        }
+        .nameenter input[type="text"]::placeholder,
+        .nameenter input[type="tel"]::placeholder,
+        .nameenter input[type="email"]::placeholder,
+        .nameenter input[type="password"]::placeholder
+        {
+            color: #ffffffe6;
+        }
+        .nameenter input[type="date"]{
+            color: #ffffffa6;
+        }
+        #gender{
+            color: #ffffffa6;
+        }
+        a{
+            color: ghostwhite;
+        }
+    </style>
+</head>
+<body>
+<div class="name">
+    <h2>Let us know you:</h2>
+    <form class="nameenter" id="registrationForm" action="navigation.html">
+        <input type="text" placeholder="Name" required>
+        <input type="text" placeholder="Surname" required>
+        <input type="date" placeholder="DOB" required>
+        <select id="gender">
+            <option value="gender">gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+        <input type="tel" id="num" placeholder="Enter your mobile number" required>
+        <input type="email" id="email" placeholder="Enter email" required>
+        <input type="submit" value="Sign Up" onclick="return event">
+        <p class="signup">Already a member? <a class="signup-link" href="login.html">Login here</a></p>
+    </form>
+</div>
+<script>
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
+        var email = document.getElementById('email').value;
+        var phoneNumber = document.getElementById('num').value;
+        // Regular expression to validate email format
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        // Regular expression to validate 10-digit phone number
+        var phonePattern = /^\d{10}$/;
+        if (!emailPattern.test(email)) {
+            alert('Invalid email format. Please enter a valid email address.');
+            event.preventDefault(); // Prevent form submission
+        } else if (!phonePattern.test(phoneNumber)) {
+            alert('Invalid phone number format. Please enter a 10-digit phone number.');
+            event.preventDefault(); // Prevent form submission
+        } else {
+            // Email and phone number are valid, proceed to the next page
+            window.location.href = "navigation.html";
+        }
+    });
+</script>
+</body>
+</html>

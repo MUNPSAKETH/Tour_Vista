@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="icon" type="image/x-icon" href="free-30-instagram-stories-icons33_122580.ico">
+    <style>
+            @import url('https://fonts.googleapis.com/css2?family=Croissant+One&family=Cuprum:wght@500&family=Racing+Sans+One&display=swap');
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url(yasimg.jpg); /* Replace with your background image URL */
+            background-size:cover;
+            background-position: bottom;
+            font-family: 'Croissant One', cursive;
+        }
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.271); /* Adjust the transparency */
+            padding: 30px;
+            border-radius: 70px;
+            text-align: center;
+            width: 339px;
+  height: 331.917px;
+        }
+
+        h2 {
+            color: #0000008c;
+        }
+
+        .form {
+            margin-top: 50px;
+        }
+
+        .form input[type="text"],
+        .form input[type="password"],
+        .form input[type="submit"] {
+            width: 70%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 50px;
+            align-items: center;
+            font-family: 'Racing Sans One', cursive;
+            background-color: rgba(255, 255, 255, 0.205);
+        }
+
+        .form input[type="submit"] {
+            background-color: #e60d0d5f;
+            color: #ffffff;
+            cursor: pointer;
+            width: 40%;
+            font-family: 'Cuprum', sans-serif;
+        }
+
+        .form input[type="submit"]:hover {
+            background-color: #0000005f;
+            color: #ffffff;
+            width: 40%;
+            font-family: 'Cuprum', sans-serif;
+        }
+        .signup-link {
+            color: #e60d0dc2;
+            text-decoration: none;
+            margin-top: 20px;
+            font-family: 'Racing Sans One', cursive;
+        }
+        .signup{
+        text-align: right;
+        color: #00000086;
+        font-family: 'Racing Sans One', cursive;
+        }
+        .forgot
+        {
+            text-align: left;
+            color: #00000086;
+            font-family: 'Racing Sans One', cursive;
+        }
+        .form input[type="text"]::placeholder,
+        .form input[type="password"]::placeholder{
+            color: #000000;   
+        }
+    </style>
+    <script>
+        function validatePassword() {
+            var password = document.getElementById("password").value;
+            // Password should be at least 8 characters long and contain at least one number and one uppercase letter
+            var passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+            if (!passwordRegex.test(password)) {
+                alert("Password must be at least 8 characters long and contain at least one uppercase letter and one number.");
+                return false;
+            }
+            return true;
+        }
+
+        document.addEventListener("DOMContentLoaded", function (event) {
+            var form = document.querySelector('.form');
+            form.addEventListener('submit', function (event) {
+                if (!validatePassword()) {
+                    event.preventDefault();
+                } else {
+                    // Redirect to navigation.html upon successful login
+                    window.location.href = "navigation.html";
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <form class="form" action ="navigation.html">
+            <input id="username" type="text" placeholder="Username" required>
+            <input id="password" type="password" placeholder="Password" required>
+            <input type="submit" value="Login" onclick="return event">
+            <p class="forgot"><a>forgot password?</a></p>
+            <p class="signup">new member?
+                <a class="signup-link" href="sign up (3).html">Sign up here</a></p>
+        </form>
+    </div>
+</body>
+</html>
